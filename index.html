@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06121e">
+  <title>Sharpshooter 60 · Cloud9</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span>Cloud<span class="brand-nine">9</span></span><span class="brand-caption">AIM ARENA</span></div>
+      <div class="top-actions">
+        <button id="restart" class="utility" type="button" hidden>Restart <kbd>R</kbd></button>
+        <button id="mute" class="utility" type="button" aria-pressed="false"><span id="sound-state">Sound on</span> <kbd>M</kbd></button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage" data-phase="title">
+      <canvas id="backdrop" class="backdrop" aria-hidden="true"></canvas>
+      <canvas id="arena" class="arena" aria-label="Moving target range, tap targets to score" hidden></canvas>
+
+      <section id="title" class="screen title-screen" aria-labelledby="title-heading">
+        <div class="intro">
+          <p class="eyebrow"><span class="signal"></span> 60-SECOND CHALLENGE</p>
+          <h1 id="title-heading">Sharpshooter<span>60</span></h1>
+          <p class="intro-copy">Hit the bullseye for big points. Avoid the grey decoys.<br>Chain hits to raise your multiplier, up to ×5.</p>
+          <div class="legend" aria-label="Target values">
+            <span><i class="legend-icon center" aria-hidden="true"></i>Bullseye +300</span>
+            <span><i class="legend-icon rim" aria-hidden="true"></i>Outer ring +100</span>
+            <span><i class="legend-icon gold" aria-hidden="true"></i>Gold +500</span>
+            <span><i class="legend-icon decoy" aria-hidden="true">×</i>Decoy −150</span>
+          </div>
+          <button id="start" class="primary" type="button">Start <span aria-hidden="true">→</span></button>
+        </div>
+
+        <aside class="board title-board" aria-labelledby="title-board-heading">
+          <h2 id="title-board-heading">Local leaderboard <span>TOP 5</span></h2>
+          <ol id="title-scores" class="ranks"></ol>
+        </aside>
+      </section>
+
+      <section id="hud" class="hud" aria-label="Round stats" hidden>
+        <div id="clock" class="clock">
+          <div class="clock-row"><span class="metric-label">Time left</span><b id="seconds">60<span class="unit">s</span></b></div>
+          <div class="track" aria-hidden="true"><div id="timer-fill"></div></div>
+        </div>
+        <div class="metric"><span class="metric-label">Score</span><b id="score">0</b></div>
+        <div class="metric multiplier">
+          <span class="metric-label">Multiplier</span>
+          <b id="multiplier">×1</b>
+          <span id="combo-progress" class="combo-progress" role="meter" aria-label="Combo progress to next multiplier" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+        <div class="metric"><span class="metric-label">Accuracy</span><b id="accuracy">0%</b></div>
+        <div class="metric"><span class="metric-label">Combo</span><b id="combo">0</b></div>
+        <div id="level-banner" class="level-banner" role="status" hidden></div>
+      </section>
+
+      <section id="result" class="screen result-screen" aria-labelledby="result-heading" hidden>
+        <div class="result-main">
+          <p class="eyebrow"><span class="signal"></span> TIME UP</p>
+          <h2 id="result-heading">Results</h2>
+          <div class="scoreline">
+            <div><span class="metric-label">Final score</span><strong id="final-score">0</strong></div>
+            <div class="grade"><span class="metric-label">Grade</span><strong id="grade">C</strong></div>
+          </div>
+          <dl class="result-metrics">
+            <div><dt>Accuracy</dt><dd id="final-accuracy">0%</dd></div>
+            <div><dt>Avg reaction</dt><dd id="reaction">—</dd></div>
+            <div><dt>Best combo</dt><dd id="best-combo">0</dd></div>
+            <div><dt>Headshots</dt><dd id="headshots">0</dd></div>
+          </dl>
+          <div class="result-actions">
+            <button id="again" class="primary" type="button">Play again <span aria-hidden="true">→</span></button>
+            <span id="return-time" class="return-time"></span>
+          </div>
+        </div>
+
+        <aside class="board result-board" aria-labelledby="result-board-heading">
+          <h2 id="result-board-heading">Local leaderboard <span>TOP 5</span></h2>
+          <p id="record" class="record" hidden>◆ New record</p>
+          <ol id="result-scores" class="ranks"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><span class="footer-dot"></span> CLOUD9 · AIM ARENA</span>
+      <span class="shortcuts"><span>Click / touch</span><span><kbd>R</kbd> Restart</span><span><kbd>M</kbd> Mute</span></span>
+    </footer>
+  </div>
+</body>
+</html>
